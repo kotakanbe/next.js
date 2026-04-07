@@ -143,9 +143,8 @@ if (!allowedActions.has(actionInfo.actionName) && !actionInfo.isRelease) {
           })
 
           await exec.spawnPromise(
-            statsConfig.initialBuildCommand || usePnpm
-              ? 'pnpm build'
-              : 'echo built',
+            statsConfig.initialBuildCommand ||
+              (usePnpm ? 'pnpm build' : 'echo built'),
             { cwd: dir }
           )
         }
